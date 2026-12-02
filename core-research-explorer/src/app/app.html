@@ -18,6 +18,7 @@
           type="text"
           formControlName="query"
           autocomplete="off"
+          [placeholder]="demoBooleanQuery"
           [attr.aria-describedby]="validationMessage() ? 'query-error' : null"
         />
       </div>
@@ -49,6 +50,19 @@
         Search
       </button>
     </form>
+
+    <div class="demo-query-bar">
+      <span id="demo-query-label" class="demo-query-label">Test demo Boolean query:</span>
+      <button
+        type="button"
+        class="demo-query-chip"
+        aria-describedby="demo-query-label"
+        [disabled]="store.isLoading()"
+        (click)="runDemoQuery()"
+      >
+        {{ demoBooleanQuery }}
+      </button>
+    </div>
   </section>
 
   <section id="main-content" class="results-section" aria-labelledby="results-heading">

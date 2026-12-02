@@ -25,6 +25,7 @@ export class App implements OnInit {
 
   protected readonly title = signal('CORE Research Explorer');
   protected readonly store = inject(ResearchStore);
+  protected readonly demoBooleanQuery = 'drone AND (package OR delivery)';
   protected readonly resultCounts = [10, 20, 50];
   protected readonly abstractPreviewLength = 220;
   protected readonly searchForm = new FormGroup({
@@ -98,6 +99,11 @@ export class App implements OnInit {
     this.resetResultViewState();
     this.store.search(trimmedQuery, limit, 0);
     this.syncSearchUrl(trimmedQuery, limit, 0);
+  }
+
+  protected runDemoQuery(): void {
+    this.searchForm.controls.query.setValue(this.demoBooleanQuery);
+    this.submitSearch();
   }
 
   protected onLimitChange(): void {

@@ -134,6 +134,33 @@ button:disabled {
   font-weight: 750;
 }
 
+.demo-query-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+}
+
+.demo-query-label {
+  color: #405669;
+  font-weight: 700;
+}
+
+.demo-query-chip {
+  min-height: 34px;
+  max-width: 100%;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #96c2d1;
+  color: #0f526b;
+  background: #eaf5f8;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: left;
+  white-space: normal;
+}
+
 .validation,
 .error-state {
   color: #8b1d1d;

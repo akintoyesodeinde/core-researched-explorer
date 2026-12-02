@@ -42,7 +42,40 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect((compiled.querySelector('#query') as HTMLInputElement).value).toBe('');
+    expect((compiled.querySelector('#query') as HTMLInputElement).placeholder).toBe(
+      'drone AND (package OR delivery)',
+    );
+    expect(compiled.querySelector('.demo-query-chip')?.textContent?.trim()).toBe(
+      'drone AND (package OR delivery)',
+    );
     expect(compiled.querySelectorAll('#limit option').length).toBe(3);
+  });
+
+  it('fills and runs the test demo Boolean query when clicked', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const demoButton = compiled.querySelector('.demo-query-chip') as HTMLButtonElement;
+    expect(demoButton).toBeTruthy();
+
+    demoButton.click();
+    fixture.detectChanges();
+
+    const http = TestBed.inject(HttpTestingController);
+    const req = http.expectOne((request) => request.url === '/api/core/works');
+    expect(req.request.params.get('q')).toBe('drone AND (package OR delivery)');
+    expect(req.request.params.get('limit')).toBe('10');
+    req.flush({
+      totalHits: 1,
+      results: [{ id: 1, title: 'Demo query paper', yearPublished: 2024 }],
+    });
+
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect((compiled.querySelector('#query') as HTMLInputElement).value).toBe(
+      'drone AND (package OR delivery)',
+    );
+    expect(compiled.querySelector('.paper-card h3')?.textContent).toContain('Demo query paper');
   });
 
   it('renders retrieved-paper scope and aggregated years', async () => {

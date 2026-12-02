@@ -36,6 +36,7 @@ test('sends a Boolean query and count, then renders chart and keyboard-operable 
   });
 
   await page.goto('/');
+  await expect(page.getByRole('button', { name: 'drone AND (package OR delivery)' })).toBeVisible();
   await page.getByLabel('Boolean query').fill('drone AND (package OR delivery)');
   await page.getByLabel('Number of papers').selectOption('20');
   await page.getByRole('button', { name: 'Search' }).press('Enter');
